@@ -1,0 +1,46 @@
+name: Attach verified installers to a draft
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Successful Velora installers run ID
+        required: true
+      tag:
+        description: Existing draft tag targeting the exact build SHA
+        required: true
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ inputs.run }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Check build provenance and draft
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$TAG" =~ ^v[0-9a-zA-Z.-]+$ ]]
+          gh api "repos/$GH_REPO/actions/runs/$RUN_ID" > run.json
+          jq -e '.path == ".github/workflows/build.yml" and .head_branch == "main" and .event == "push" and .conclusion == "success"' run.json
+          sha=$(jq -r .head_sha run.json)
+          gh release view "$TAG" --json isDraft,targetCommitish | jq -e --arg sha "$sha" '.isDraft and .targetCommitish == $sha'
+      - name: Verify and attach packages
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/runs/$RUN_ID/artifacts" > artifacts.json
+          for os in macOS Windows; do
+            read -r id digest < <(jq -r --arg n "Velora-$os" '.artifacts[] | select(.name==$n) | [.id,.digest] | @tsv' artifacts.json)
+            gh api "repos/$GH_REPO/actions/artifacts/$id/zip" > "$os.zip"
+            echo "${digest#sha256:}  $os.zip" | sha256sum -c -
+          done
+          unzip macOS.zip Velora-macOS-universal.pkg
+          unzip Windows.zip Velora-Windows-x64.exe
+          sha256sum Velora-macOS-universal.pkg Velora-Windows-x64.exe > SHA256SUMS.txt
+          gh release upload "$TAG" Velora-macOS-universal.pkg Velora-Windows-x64.exe SHA256SUMS.txt

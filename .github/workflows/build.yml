@@ -1,5 +1,11 @@
 name: Velora installers
-on: [push, workflow_dispatch]
+on:
+  push:
+    paths-ignore:
+      - "README*.md"
+      - "docs/**"
+      - ".github/workflows/publish.yml"
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
