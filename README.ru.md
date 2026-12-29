@@ -2,6 +2,8 @@
 
 [English](README.md) · **Русский**
 
+<img src="assets/Icon.png" alt="Velora" width="112">
+
 # VELORA
 
 Двухслойный сэмплер для macOS и Windows. Играйте в отдельном приложении или в своей DAW.
@@ -11,6 +13,21 @@
 [**Послушать все шесть тембров · 1:06**](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Velora.m4a) · [Описание выпуска](https://github.com/maximprokopchuk/Velora/releases/tag/v0.1.0-beta.1)
 
 </div>
+
+## Studio · предварительная версия 0.2.0
+
+[Сравнение с 0.1.0](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Velora-AB.m4a) · [Только новые тембры](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Studio.m4a)
+
+В каждой паре звучат одинаковые MIDI-ноты. Сначала 12 секунд Classic, с 0:13 — Studio. Перед кодированием в AAC обе версии выровнены до −20 LUFS. Сила первых трёх нажатий — 38, 75 и 112.
+
+| Время | Сравнить | Что изменилось |
+| --- | --- | --- |
+| 0:00 | [Concert Grand](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Grand-Piano.m4a) | 30 записанных клавиш, плавный переход между четырьмя уровнями динамики |
+| 0:26 | [Amber Drawbars](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Tonewheel.m4a) | Девять гармоник тоновых колёс, перкуссия и вращающийся рупор. CC1 меняет скорость ротора. |
+| 0:52 | [Pipe Organ](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Pipe-Organ.m4a) | 64 записи мануала и педали, две регистрации |
+| 1:18 | [Velvet Strings](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Velvet-Strings.m4a) | По два уровня динамики для скрипок, альтов и виолончелей |
+
+Переключите **Studio / Classic** рядом с вкладками и сыграйте следующую ноту. Старые проекты открываются в Classic. 258 стереосэмплов занимают около 330 МиБ общей памяти на процесс. Первый экземпляр открывается дольше. [Источники и лицензии](assets/Studio/NOTICE.md). Ниже — установщики предыдущего выпуска.
 
 ## Скачать · 0.1.0 beta 1
 

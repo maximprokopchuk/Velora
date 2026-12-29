@@ -10,6 +10,12 @@ int main() {
   ScopedJuceInitialiser_GUI gui;
   Synth s;
   s.prepareToPlay(48000, 256);
+  verifyVelora(s.studio.library->count == 258);
+  int roots[] = {30, 11, 13, 13, 21, 11};
+  for (int j = 0; j < 6; j++)
+    for (int k = 0; k < (j == 0 ? 4 : 2); k++)
+      verifyVelora(s.studio.library->group[j][k].size() == size_t(roots[j]));
+  std::cerr << "258 Studio samples decoded\n";
   AudioBuffer<float> b(2, 256);
   MidiBuffer m;
   for (int k = 0; k <= 128; k++)
@@ -19,10 +25,12 @@ int main() {
   verifyVelora(s.cc[Cut] == 74 && s.val(Cut) > .49 && s.val(Cut) < .5);
   MemoryBlock state;
   s.getStateInformation(state);
+  s.setStateInformation(state.getData(), int(state.getSize()) - 1);
+  verifyVelora(!s.enhanced);
   s.cc[Cut] = -1;
   s.select(30);
   s.setStateInformation(state.getData(), int(state.getSize()));
-  verifyVelora(s.index == 129 && s.cc[Cut] == 74);
+  verifyVelora(s.enhanced && s.index == 129 && s.cc[Cut] == 74);
   s.cc[Cut] = -1;
   s.event(MidiMessage::pitchWheel(1, 12288));
   verifyVelora(s.bend == .5f);
@@ -45,6 +53,17 @@ int main() {
   std::cerr << b.getMagnitude(0, 256) << "\n";
   verifyVelora(b.getMagnitude(0, 256) < .0001);
   std::cerr << "Pedal, mappings, state OK\n";
+  for (int patch : {19, 48}) {
+    s.reset();
+    s.select(patch);
+    s.set(Space, 0);
+    m.addEvent(MidiMessage::noteOn(1, 60, .66f), 0);
+    for (int j = 0; j < 2400; j++) {
+      s.processBlock(b, m);
+      verifyVelora(std::isfinite(b.getMagnitude(0, 256)));
+    }
+    verifyVelora(b.getMagnitude(0, 256) > .0001f);
+  }
   Editor ed(s);
   ed.setSize(1200, 790);
   int chords[][5] = {{45, 52, 59, 60, 67},

@@ -2,6 +2,8 @@
 
 **English** · [Русский](README.ru.md)
 
+<img src="assets/Icon.png" alt="Velora" width="112">
+
 # VELORA
 
 A two-layer sample instrument for macOS and Windows. Play it on its own or in your DAW.
@@ -11,6 +13,21 @@ A two-layer sample instrument for macOS and Windows. Play it on its own or in yo
 [**Listen to all six sounds · 1:06**](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Velora.m4a) · [Release notes](https://github.com/maximprokopchuk/Velora/releases/tag/v0.1.0-beta.1)
 
 </div>
+
+## Studio · 0.2.0 preview
+
+[Listen to the comparison](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Velora-AB.m4a) · [New sounds only](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Studio.m4a)
+
+Each pair uses identical MIDI. Listen to Classic for 12 seconds, then Studio from 0:13. Both are gain-matched to −20 LUFS before AAC encoding. The first three notes use velocities 38, 75 and 112.
+
+| Start | Compare | New in Studio |
+| --- | --- | --- |
+| 0:00 | [Concert Grand](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Grand-Piano.m4a) | 30 sampled keys, four dynamics with continuous crossfades |
+| 0:26 | [Amber Drawbars](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Tonewheel.m4a) | Nine tonewheel harmonics, percussion and rotating horn. CC1 changes rotor speed. |
+| 0:52 | [Pipe Organ](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Pipe-Organ.m4a) | 64 samples from the manual and pedals, two registrations |
+| 1:18 | [Velvet Strings](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Velvet-Strings.m4a) | Two dynamics each for violin, viola and cello sections |
+
+Toggle **Studio / Classic** next to the tabs, then play the next note. Older sessions load in Classic. The 258 stereo samples use about 330 MiB of shared PCM per host process. The first instance takes longer to open. See [sample credits](assets/Studio/NOTICE.md). The installers below are for the previous release.
 
 ## Download · 0.1.0 beta 1
 

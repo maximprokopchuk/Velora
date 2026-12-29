@@ -5,6 +5,7 @@
 #define TSF_RENDER_EFFECTSAMPLEBLOCK 16
 #include "tsf.h"
 using namespace juce;
+#include "Studio.h"
 enum {
   Atk,
   Dec,
@@ -122,6 +123,8 @@ struct Synth final : AudioProcessor {
   std::atomic<float> peak{0}, bend{0}, mod{0};
   std::atomic<int> wheel{-1}, vibrato{-1};
   MidiKeyboardState keys;
+  StudioEngine studio;
+  std::atomic<bool> enhanced{true};
   Reverb room;
   float rate = 44100, phase = 0, slow = 0, expression = 1, vol = 1, low[2]{},
         band[2]{}, lows[2]{}, mids[2]{};
@@ -155,6 +158,10 @@ struct Synth final : AudioProcessor {
       return special[n - 129].name;
     if (n == 128)
       return "Studio Drums";
+    if (n == 19)
+      return "Pipe Organ";
+    if (n == 0)
+      return "Concert Grand";
     if (n == 42)
       return "Cello";
     if (n == 48)
@@ -207,6 +214,7 @@ struct Synth final : AudioProcessor {
     }
     for (auto &f : fav)
       s.writeBool(f);
+    s.writeBool(enhanced);
   }
   void setStateInformation(const void *d, int len) override {
     MemoryInputStream s(d, size_t(len), false);
@@ -223,9 +231,11 @@ struct Synth final : AudioProcessor {
     }
     for (auto &f : fav)
       f = s.readBool();
+    enhanced = !s.isExhausted() && s.readBool();
   }
   void prepareToPlay(double sr, int) override {
     rate = float(sr);
+    studio.prepare(rate);
     tsf_reset(bank);
     tsf_set_output(bank, TSF_STEREO_UNWEAVED, int(sr), -10);
     tsf_set_max_voices(bank, 128);
@@ -236,6 +246,7 @@ struct Synth final : AudioProcessor {
     reset();
   }
   void reset() override {
+    studio.clear();
     for (int c = 0; c < 2; c++) {
       tsf_channel_set_sustain(bank, c, 0);
       tsf_channel_sounds_off_all(bank, c);
@@ -255,6 +266,8 @@ struct Synth final : AudioProcessor {
     return .002f + val(i) * val(i) * (i == Atk ? 3.f : i == Rel ? 7.f : 5.f);
   }
   void note(int k, float velocity) {
+    if (velocity <= 0)
+      studio.off(k);
     for (int c = 0; c < 2; c++) {
       if (velocity <= 0) {
         tsf_channel_note_off(bank, c, k);
@@ -262,7 +275,14 @@ struct Synth final : AudioProcessor {
       }
       if (val(A + c) == 0)
         continue;
-      int id = preset(layer[c]);
+      int program = layer[c];
+      if (enhanced && studio.library->count == 258 &&
+          StudioEngine::supported(program)) {
+        studio.start(program, k, c, velocity, seconds(Atk), seconds(Dec),
+                     val(Sus), seconds(Rel));
+        continue;
+      }
+      int id = preset(program);
       if (id < 0)
         continue;
       auto &pr = bank->presets[id];
@@ -299,6 +319,7 @@ struct Synth final : AudioProcessor {
       int num = m.getControllerNumber();
       float v = m.getControllerValue() / 127.f;
       if (num == 64) {
+        studio.sustain(v >= .5f);
         for (int c = 0; c < 2; c++)
           tsf_channel_set_sustain(bank, c, v >= .5f);
         return;
@@ -356,6 +377,9 @@ struct Synth final : AudioProcessor {
         tsf_channel_set_volume(bank, c, val(A + c) * expression * vol);
       }
       tsf_render_float(bank, tmp, size, 0);
+      studio.mix(tmp, size, 2 * bend + .42f * mod * std::sin(6.283185f * phase),
+                 std::sin(6.283185f * phase), mod, val(A) * expression * vol,
+                 val(B) * expression * vol);
       std::copy_n(tmp, size, l);
       std::copy_n(tmp + size, size, r);
       l += size;
@@ -380,6 +404,7 @@ struct Synth final : AudioProcessor {
       mod = w / 127.f;
     if (running != (val(Arp) >= .5f)) {
       running = !running;
+      studio.clear();
       for (int c = 0; c < 2; c++)
         tsf_channel_sounds_off_all(bank, c);
       arpKey = last = -1;
@@ -648,6 +673,13 @@ struct Face : Component, private Timer {
       if (i == tab)
         box(264 + i * 151, 321, 110, 3, gold);
     }
+    if (StudioEngine::supported(s.layer[0]) ||
+        StudioEngine::supported(s.layer[1])) {
+      box(700, 290, 105, 29,
+          s.enhanced ? Colour(0xff66451e) : Colour(0xff171616));
+      txt(s.enhanced ? "STUDIO" : "CLASSIC", 700, 290, 105, 29, 15,
+          s.enhanced ? gold : ivory, true);
+    }
     txt(s.learn >= 0 ? "Move a MIDI control"
                      : "Right-click a knob for MIDI Learn",
         823, 284, 346, 40, 15, dim);
@@ -739,7 +771,8 @@ struct Face : Component, private Timer {
             if (file.withFileExtension("velora").replaceWithData(m.getData(),
                                                                  m.getSize()))
               return;
-          } else if (file.getSize() == 16 + Count * 8 + total &&
+          } else if ((file.getSize() == 16 + Count * 8 + total ||
+                      file.getSize() == 17 + Count * 8 + total) &&
                      file.loadFileAsData(m) &&
                      ByteOrder::littleEndianInt(m.getData()) == 1) {
             safe->s.setStateInformation(m.getData(), int(m.getSize()));
@@ -787,6 +820,10 @@ struct Face : Component, private Timer {
       }
     } else if (x < 231 && y >= 150 && y < 615)
       browse((y - 150) / 31);
+    else if (x >= 700 && x <= 805 && y >= 290 && y <= 319 &&
+             (StudioEngine::supported(s.layer[0]) ||
+              StudioEngine::supported(s.layer[1])))
+      s.enhanced = !s.enhanced;
     else if (x >= 244 && y >= 284 && y <= 325 && x < 697)
       tab = (x - 244) / 151;
     else if (x > 255 && x < 690 && y >= 180 && y < 260) {
