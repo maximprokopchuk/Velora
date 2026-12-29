@@ -1,33 +1,79 @@
-# Velora 0.1.0
+<div align="center">
 
-Первая тестовая версия сэмплера. Код на C++17, JUCE 8.0.6 и TinySoundFont. Для VST3 и Standalone используется один процессор. На macOS включена цель Audio Unit.
+**English** · [Русский](README.ru.md)
 
-## Быстрый старт
+# VELORA
 
-1. В отдельном приложении откройте Options → Audio/MIDI Settings. Выберите выход, для начала задайте 48 кГц и буфер 256 сэмплов. Включите MIDI-вход своей клавиатуры. Если слышны щелчки при игре, увеличьте буфер.
-2. В DAW создайте инструментальную дорожку с Velora, выберите на ней вход MIDI, включите мониторинг. В Logic Pro используйте AU.
-3. Начните с Velvet Strings. Слева выберите раздел, затем звук. В строке поиска введите часть названия и нажмите Enter. Звезда добавляет звук в Favorites.
-4. Нажмите на название слоя A или B, чтобы сменить его тембр. Справа от названий находятся уровни. У большинства одиночных звуков уровень B равен нулю.
-5. На вкладке Sound задайте огибающую ADSR, частоту среза и резонанс. Изменения ADSR действуют на следующие ноты. На Effects есть ревербератор, задержка, хорус, насыщение, трёхполосный EQ и восходящий арпеджиатор со свободной частотой.
-6. Save сохраняет снимок состояния в файл .velora. Load восстанавливает его вместе с избранным и назначениями CC. Название в шапке указывает на исходный пресет.
-7. Для игры мышью нажимайте клавиши внизу. После клика по экранной клавиатуре используйте A W S E D F T G Y H U J K на английской раскладке. PANIC останавливает зависшие ноты.
+A two-layer sample instrument for macOS and Windows. Play it on its own or in your DAW.
 
-## MIDI
+**173 presets · MIDI Learn · VST3 · Audio Unit · Standalone**
 
-Принимаются все каналы в режиме Omni с общими колёсами и педалью. Сила нажатия управляет громкостью. Pitch Bend работает в пределах двух полутонов в каждую сторону. CC1 задаёт вибрато, CC7 громкость, CC11 экспрессию, CC64 педаль сустейна. Эти четыре назначения зарезервированы. Для MIDI Learn нажмите правой кнопкой на круглую ручку и передвиньте свободный абсолютный контроллер CC. Двойной щелчок по ручке удаляет назначение. Поддержки MPE нет.
+[**Listen to all six sounds · 1:06**](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Velora.m4a) · [Release notes](https://github.com/maximprokopchuk/Velora/releases/tag/v0.1.0-beta.1)
 
-## Библиотека и тесты
+</div>
 
-Встроены 128 GM-программ TimGM6mb и ударная установка. Дополнительно настроены 44 двухслойных пресета. Это компактный банк. Акустические тембры имеют ограниченную детализацию. Голоса распределяются между обоими слоями и регионами сэмплов, лимит 128. Папка с внешними сэмплами для запуска не нужна.
+## Download · 0.1.0 beta 1
 
-Tests.cpp отправляет синтетические MIDI-события, проверяет состояние, педаль и управление, рендерит шесть примеров в стерео float32 при 48 кГц и сохраняет три PNG из редактора JUCE. Затем проверяет наличие сигнала у каждого пресета при 44,1 кГц. Запускайте тест из отдельной рабочей папки, так как он записывает файлы 129.raw и т. п. в текущий каталог. Для экспорта в AAC нужен FFmpeg и скрипт render.sh.
+| Platform | Installer | Includes |
+| --- | --- | --- |
+| macOS · Apple Silicon + Intel | [**Velora for Mac (.pkg)**](https://github.com/maximprokopchuk/Velora/releases/download/v0.1.0-beta.1/Velora-macOS-universal.pkg) | Standalone, VST3, AU |
+| Windows · x64 | [**Velora for Windows (.exe)**](https://github.com/maximprokopchuk/Velora/releases/download/v0.1.0-beta.1/Velora-Windows-x64.exe) | Standalone, VST3 |
 
-## Сборка
+[SHA-256](https://github.com/maximprokopchuk/Velora/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) · [Build and test results](https://github.com/maximprokopchuk/Velora/actions/runs/52461004685)
 
-Нужны CMake 3.22+, интернет для загрузки JUCE, Xcode на Mac или Visual Studio 2022 с Desktop development with C++ на Windows. Для автоматической сборки в GitHub Actions содержимое этой папки, включая .github, должно лежать в корне репозитория. Сценарий Velora installers собирает обе платформы и сохраняет результаты в Artifacts. Он не публикует релиз.
+> These are test builds. The Windows installer is unsigned. The Mac installer has no Developer ID signature or notarization. Your system may block installation.
+
+![Velora — Velvet Strings](docs/images/sound.png)
+
+## Sound samples
+
+These clips come directly from the Velora engine. The first column marks the start of each preset in the [full demo](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Velora.m4a). Each clip is an 11-second stereo AAC file, playable on iPhone.
+
+| Time | Play or download | Layers |
+| --- | --- | --- |
+| 0:00 | [▶ Velvet Strings](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Velvet-Strings.m4a) | String ensemble and cello |
+| 0:11 | [▶ Amber Drawbars](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Amber-Drawbars.m4a) | Two electric organs |
+| 0:22 | [▶ Midnight Tines](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Midnight-Tines.m4a) | Electric piano and a warm pad |
+| 0:33 | [▶ Felt & Air](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Felt-Air.m4a) | Grand piano and slow strings |
+| 0:44 | [▶ Afterglow](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Afterglow.m4a) | Synth pad with a crystal layer |
+| 0:55 | [▶ Coastal Nylon](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Coastal-Nylon.m4a) | Nylon guitar and vibraphone |
+
+## Play your first patch
+
+1. **Install.** Close your DAW, run the installer and open Velora from Applications or the Windows Start menu. The sound bank is included.
+2. **Standalone.** Go to **Options → Audio/MIDI Settings**, choose your output and enable your keyboard. Try 48 kHz with a 256-sample buffer. Increase the buffer if you hear clicks.
+3. **DAW.** Insert Velora on an instrument track, choose your MIDI input and enable monitoring. Use AU in Logic Pro. Rescan plug-ins if necessary.
+4. **Without a MIDI controller.** Click the on-screen keys or give them focus and play with `A W S E D F T G Y H U J K`. **Panic** stops stuck notes.
+
+## Shape a sound
+
+Start with **Velvet Strings**. Bring layer B down to hear the ensemble alone, then gradually blend the cello back in. Click either layer name to replace its instrument. The library has 128 General MIDI programs, one drum kit and 44 layered patches.
+
+- **Sound** — shape the next note with attack, decay, sustain and release. Adjust the filter cutoff and resonance.
+- **Effects** — mix reverb, delay, chorus and warmth, adjust the three-band EQ or turn on the ascending arpeggiator.
+- **Save / Load** — save and restore a `.velora` snapshot, including favorites and controller mappings.
+
+![Velora — Effects / Amber Drawbars](docs/images/effects.png)
+
+## MIDI Learn
+
+Right-click a knob and move an unassigned absolute CC control on your keyboard. Double-click the knob to remove the mapping. Velocity controls note volume. All channels share the same controls in Omni mode.
+
+| MIDI | Fixed function |
+| --- | --- |
+| Pitch Bend | ±2 semitones |
+| CC1 | Vibrato |
+| CC7 / CC11 | Volume / Expression |
+| CC64 | Sustain pedal |
+
+![Velora — MIDI / Midnight Tines](docs/images/midi.png)
+
+<details>
+<summary><strong>Build from source and run tests</strong></summary>
+
+Use CMake 3.22+ with Xcode on Mac or Visual Studio 2022 and Inno Setup 6 on Windows. The first configure downloads JUCE 8.0.6. Use a clean working directory for tests because they write RAW and PNG files.
 
 ### macOS
-
 ```bash
 cmake -S . -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DVELORA_TESTS=ON
 cmake --build build --config Release --parallel 3
@@ -35,10 +81,7 @@ build/VeloraTests_artefacts/Release/VeloraTests
 bash package-mac.sh
 ```
 
-PKG устанавливает приложение в /Applications и плагины в /Library/Audio/Plug-Ins. Для локального теста используется ad hoc подпись компонентов. Установщик не подписан сертификатом Developer ID и не прошёл нотарификацию.
-
 ### Windows x64
-
 ```powershell
 cmake -S . -B build -A x64 -DVELORA_TESTS=ON -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
 cmake --build build --config Release --parallel 3
@@ -46,12 +89,8 @@ cmake --build build --config Release --parallel 3
 & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" setup.iss
 ```
 
-Inno Setup 6 создаёт EXE в dist. Установка в Program Files и Common Files/VST3 требует прав администратора. Сертификат подписи не настроен.
-
 ### Linux
-
-Установите зависимости JUCE для ALSA, X11, FreeType и Fontconfig.
-
+Install the JUCE development dependencies for ALSA, FreeType, Fontconfig and X11. FFmpeg is required for AAC export.
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DVELORA_TESTS=ON
 cmake --build build --parallel 3
@@ -59,11 +98,13 @@ build/VeloraTests_artefacts/Release/VeloraTests
 bash render.sh
 ```
 
-## Компоненты и распространение
+[GitHub Actions](https://github.com/maximprokopchuk/Velora/actions/workflows/build.yml) · [Tests.cpp](Tests.cpp)
 
-Проект предназначен для локального тестирования. До публичного распространения нужно определить лицензию собственного кода и проверить совместимость лицензий при встраивании банка в бинарный файл.
+</details>
 
-- JUCE 8.0.6 распространяется на условиях AGPLv3 либо коммерческой лицензии. См. JUCE-LICENSE.md.
-- TinySoundFont 0.9 использует MIT. Полный текст включён в tsf.h.
-- TimGM6mb.sf2 из Debian timgm6mb-soundfont 1.3-5 имеет лицензию GPL-2. См. assets/NOTICE и assets/GPL-2.
-- Условия VST3 SDK в составе JUCE находятся в modules/juce_audio_processors/format_types/VST3_SDK/LICENSE.txt в исходниках JUCE.
+## Components and licenses
+
+- [JUCE 8.0.6](JUCE-LICENSE.md) — AGPLv3 / commercial license
+- [TinySoundFont](tsf.h) — MIT
+- [TimGM6mb](assets/NOTICE) — [GPL-2](assets/GPL-2)
+- [VST3 SDK](https://github.com/juce-framework/JUCE/blob/8.0.6/modules/juce_audio_processors/format_types/VST3_SDK/LICENSE.txt)
