@@ -4,56 +4,56 @@
 
 <img src="assets/Icon.png" alt="Velora" width="112">
 
-# VELORA
+# Velora Studio · 0.2.0
 
 Двухслойный сэмплер для macOS и Windows. Играйте в отдельном приложении или в своей DAW.
 
-**173 пресета · MIDI Learn · VST3 · Audio Unit · Standalone**
+**173 пресета · 258 стереосэмплов · MIDI Learn · VST3 · Audio Unit · Standalone**
 
-[**Послушать все шесть тембров · 1:06**](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Velora.m4a) · [Описание выпуска](https://github.com/maximprokopchuk/Velora/releases/tag/v0.1.0-beta.1)
+[**Послушать Studio · 0:51**](https://raw.githubusercontent.com/maximprokopchuk/Velora/v0.2.0/docs/compare/Studio.m4a) · [Описание выпуска](https://github.com/maximprokopchuk/Velora/releases/tag/v0.2.0)
 
 </div>
 
-## Studio · предварительная версия 0.2.0
+## Скачать · 0.2.0
 
-[Сравнение с 0.1.0](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Velora-AB.m4a) · [Только новые тембры](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Studio.m4a)
+| Платформа | Установщик | В комплекте |
+| --- | --- | --- |
+| macOS · Apple Silicon + Intel | [**Velora для Mac (.pkg)**](https://github.com/maximprokopchuk/Velora/releases/download/v0.2.0/Velora-macOS-universal.pkg) | Standalone, VST3, AU |
+| Windows · x64 | [**Velora для Windows (.exe)**](https://github.com/maximprokopchuk/Velora/releases/download/v0.2.0/Velora-Windows-x64.exe) | Standalone, VST3 |
+
+[SHA-256](https://github.com/maximprokopchuk/Velora/releases/download/v0.2.0/SHA256SUMS.txt) · [Сборки и тесты](https://github.com/maximprokopchuk/Velora/actions/workflows/build.yml?query=branch%3Amain)
+
+> Установщик Windows не подписан. У пакета для Mac нет подписи Developer ID и нотарификации Apple. Система может заблокировать установку.
+
+![Velora — Velvet Strings](docs/images/sound.png)
+
+## Сравнение Studio и Classic
+
+[Сравнение с 0.1.0](https://raw.githubusercontent.com/maximprokopchuk/Velora/v0.2.0/docs/compare/Velora-AB.m4a) · [Только новые тембры](https://raw.githubusercontent.com/maximprokopchuk/Velora/v0.2.0/docs/compare/Studio.m4a)
 
 В каждой паре звучат одинаковые MIDI-ноты. Сначала 12 секунд Classic, с 0:13 — Studio. Перед кодированием в AAC обе версии выровнены до −20 LUFS. Сила первых трёх нажатий — 38, 75 и 112.
 
 | Время | Сравнить | Что изменилось |
 | --- | --- | --- |
-| 0:00 | [Concert Grand](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Grand-Piano.m4a) | 30 записанных клавиш, плавный переход между четырьмя уровнями динамики |
-| 0:26 | [Amber Drawbars](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Tonewheel.m4a) | Девять гармоник тоновых колёс, перкуссия и вращающийся рупор. CC1 меняет скорость ротора. |
-| 0:52 | [Pipe Organ](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Pipe-Organ.m4a) | 64 записи мануала и педали, две регистрации |
-| 1:18 | [Velvet Strings](https://raw.githubusercontent.com/maximprokopchuk/Velora/studio-preview/docs/compare/Velvet-Strings.m4a) | По два уровня динамики для скрипок, альтов и виолончелей |
+| 0:00 | [Concert Grand](https://raw.githubusercontent.com/maximprokopchuk/Velora/v0.2.0/docs/compare/Grand-Piano.m4a) | 30 записанных клавиш, плавный переход между четырьмя уровнями динамики |
+| 0:26 | [Amber Drawbars](https://raw.githubusercontent.com/maximprokopchuk/Velora/v0.2.0/docs/compare/Tonewheel.m4a) | Девять гармоник тоновых колёс, перкуссия и вращающийся рупор. CC1 меняет скорость ротора. |
+| 0:52 | [Pipe Organ](https://raw.githubusercontent.com/maximprokopchuk/Velora/v0.2.0/docs/compare/Pipe-Organ.m4a) | 64 записи мануала и педали, две регистрации |
+| 1:18 | [Velvet Strings](https://raw.githubusercontent.com/maximprokopchuk/Velora/v0.2.0/docs/compare/Velvet-Strings.m4a) | По два уровня динамики для скрипок, альтов и виолончелей |
 
-Переключите **Studio / Classic** рядом с вкладками и сыграйте следующую ноту. Старые проекты открываются в Classic. 258 стереосэмплов занимают около 330 МиБ общей памяти на процесс. Первый экземпляр открывается дольше. [Источники и лицензии](assets/Studio/NOTICE.md). Ниже — установщики предыдущего выпуска.
-
-## Скачать · 0.1.0 beta 1
-
-| Платформа | Установщик | В комплекте |
-| --- | --- | --- |
-| macOS · Apple Silicon + Intel | [**Velora для Mac (.pkg)**](https://github.com/maximprokopchuk/Velora/releases/download/v0.1.0-beta.1/Velora-macOS-universal.pkg) | Standalone, VST3, AU |
-| Windows · x64 | [**Velora для Windows (.exe)**](https://github.com/maximprokopchuk/Velora/releases/download/v0.1.0-beta.1/Velora-Windows-x64.exe) | Standalone, VST3 |
-
-[SHA-256](https://github.com/maximprokopchuk/Velora/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) · [Проверить сборку](https://github.com/maximprokopchuk/Velora/actions/runs/52461004685)
-
-> Это тестовые сборки. Установщик Windows не подписан. У пакета для Mac нет подписи Developer ID и нотарификации Apple. Система может заблокировать установку.
-
-![Velora — Velvet Strings](docs/images/sound.png)
+Переключите **Studio / Classic** рядом с вкладками и сыграйте следующую ноту. Старые проекты открываются в Classic. 258 стереосэмплов занимают около 330 МиБ общей памяти на процесс. Первый экземпляр открывается дольше. [Источники и лицензии](assets/Studio/NOTICE.md).
 
 ## Примеры звучания
 
-Примеры записаны через движок Velora. В первом столбце указано начало каждого тембра в [общей записи](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Velora.m4a). Каждый фрагмент длится 11 секунд. Стереофайлы AAC в формате M4A можно слушать на iPhone.
+Примеры записаны через движок Velora. В первом столбце указано начало каждого тембра в [общей записи](https://raw.githubusercontent.com/maximprokopchuk/Velora/v0.2.0/docs/audio/Velora.m4a). Каждый фрагмент длится 11 секунд. Стереофайлы AAC в формате M4A можно слушать на iPhone.
 
 | Время | Слушать или скачать | Слои |
 | --- | --- | --- |
-| 0:00 | [▶ Velvet Strings](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Velvet-Strings.m4a) | Струнный ансамбль и виолончель |
-| 0:11 | [▶ Amber Drawbars](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Amber-Drawbars.m4a) | Два электрооргана |
-| 0:22 | [▶ Midnight Tines](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Midnight-Tines.m4a) | Электропиано и тёплый пэд |
-| 0:33 | [▶ Felt & Air](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Felt-Air.m4a) | Рояль и плавно вступающие струнные |
-| 0:44 | [▶ Afterglow](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Afterglow.m4a) | Синтезаторный пэд с кристальным призвуком |
-| 0:55 | [▶ Coastal Nylon](https://raw.githubusercontent.com/maximprokopchuk/Velora/main/docs/audio/Coastal-Nylon.m4a) | Гитара с нейлоновыми струнами и вибрафон |
+| 0:00 | [▶ Velvet Strings](https://raw.githubusercontent.com/maximprokopchuk/Velora/v0.2.0/docs/audio/Velvet-Strings.m4a) | Струнный ансамбль и виолончель |
+| 0:11 | [▶ Amber Drawbars](https://raw.githubusercontent.com/maximprokopchuk/Velora/v0.2.0/docs/audio/Amber-Drawbars.m4a) | Два электрооргана |
+| 0:22 | [▶ Midnight Tines](https://raw.githubusercontent.com/maximprokopchuk/Velora/v0.2.0/docs/audio/Midnight-Tines.m4a) | Электропиано и тёплый пэд |
+| 0:33 | [▶ Felt & Air](https://raw.githubusercontent.com/maximprokopchuk/Velora/v0.2.0/docs/audio/Felt-Air.m4a) | Рояль и плавно вступающие струнные |
+| 0:44 | [▶ Afterglow](https://raw.githubusercontent.com/maximprokopchuk/Velora/v0.2.0/docs/audio/Afterglow.m4a) | Синтезаторный пэд с кристальным призвуком |
+| 0:55 | [▶ Coastal Nylon](https://raw.githubusercontent.com/maximprokopchuk/Velora/v0.2.0/docs/audio/Coastal-Nylon.m4a) | Гитара с нейлоновыми струнами и вибрафон |
 
 ## Первый запуск
 
@@ -79,7 +79,7 @@
 | MIDI | Постоянное назначение |
 | --- | --- |
 | Pitch Bend | ±2 полутона |
-| CC1 | Вибрато |
+| CC1 | Вибрато или скорость ротора у электроорганов Studio |
 | CC7 / CC11 | Громкость / Экспрессия |
 | CC64 | Педаль сустейна |
 
@@ -121,6 +121,7 @@ bash render.sh
 
 ## Компоненты и лицензии
 
+- [Salamander Grand Piano V3 · VSCO 2 CE](assets/Studio/NOTICE.md) — CC BY 3.0 / CC0
 - [JUCE 8.0.6](JUCE-LICENSE.md) — AGPLv3 / коммерческая лицензия
 - [TinySoundFont](tsf.h) — MIT
 - [TimGM6mb](assets/NOTICE) — [GPL-2](assets/GPL-2)
